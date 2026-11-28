@@ -387,13 +387,14 @@ body{padding-bottom:10px!important}
 
     <div class="capture-status" id="capture-status" role="status" aria-live="polite"></div>
     <div class="message" id="message" role="status" aria-live="polite"></div>
+  <div class="seemsfunny-credit" style="display:block;text-align:center;margin:14px 0 2px;padding:4px 0;color:inherit;opacity:.65;font-size:12px;line-height:1.4;letter-spacing:.025em">© <span data-credit-year>2026</span> <strong>seemsfunny</strong></div>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
   (()=>{
     'use strict';
-    const APP_BUILD='parking-v25';
+    const APP_BUILD='parking-v26';
     const KEY='parking.saved.v1';
     const HISTORY_KEY='parking.history.v1', HISTORY_LIMIT=5;
     const $=id=>document.getElementById(id);
@@ -907,5 +908,5 @@ body{padding-bottom:10px!important}
     }
   })();
   </script>
-</body>
+<script>document.querySelectorAll("[data-credit-year]").forEach(n=>n.textContent=String(Math.max(2026,new Date().getFullYear())));</script></body>
 </html>
