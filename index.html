@@ -394,7 +394,7 @@ body{padding-bottom:10px!important}
   <script>
   (()=>{
     'use strict';
-    const APP_BUILD='parking-v26';
+    const APP_BUILD='parking-v27';
     const KEY='parking.saved.v1';
     const HISTORY_KEY='parking.history.v1', HISTORY_LIMIT=5;
     const $=id=>document.getElementById(id);
@@ -402,10 +402,15 @@ body{padding-bottom:10px!important}
 
     let parkingMap=null, carMarker=null, myMarker=null, accuracyCircle=null;
     let myLocation=null, gpsWatchId=null, gpsFirstFix=true;
+    let pendingMapCenter=null;
     function centerParkingMap(includeBoth=true){
       if(!parkingMap)return;
+      const container=parkingMap.getContainer();
+      if(!container.clientWidth||!container.clientHeight){pendingMapCenter=includeBoth;return;}
       if(includeBoth && saved && myLocation){
-        parkingMap.fitBounds(L.latLngBounds([[saved.lat,saved.lon],[myLocation.lat,myLocation.lon]]).pad(.3),{maxZoom:17});
+        const car=L.latLng(saved.lat,saved.lon),me=L.latLng(myLocation.lat,myLocation.lon);
+        if(car.distanceTo(me)>25000){parkingMap.setView(car,17);return;}
+        parkingMap.fitBounds(L.latLngBounds([car,me]).pad(.3),{maxZoom:17,animate:false});
       }else if(myLocation){
         parkingMap.setView([myLocation.lat,myLocation.lon],17);
       }else if(saved){
@@ -496,7 +501,7 @@ body{padding-bottom:10px!important}
       window.addEventListener('pageshow',()=>{startMapGPS();setTimeout(()=>parkingMap?.invalidateSize(),120);});
       // Applications may reveal Parking after its iframe was initially hidden.
       if(typeof ResizeObserver!=='undefined'){
-        const mapResizeObserver=new ResizeObserver(()=>parkingMap.invalidateSize());
+        const mapResizeObserver=new ResizeObserver(()=>{const box=parkingMap.getContainer();if(!box.clientWidth||!box.clientHeight)return;parkingMap.invalidateSize({pan:false});if(pendingMapCenter!==null){const both=pendingMapCenter;pendingMapCenter=null;centerParkingMap(both);}});
         mapResizeObserver.observe($('parking-map'));
       }
       setTimeout(()=>parkingMap.invalidateSize(),120);
@@ -535,7 +540,7 @@ body{padding-bottom:10px!important}
     try{syncStoredPositions();}catch(_){$('message').textContent='Αδυναμία ανάγνωσης προηγούμενης θέσης.';}
 
     function formatDate(ts){
-      return new Intl.DateTimeFormat('el-GR',{dateStyle:'medium',timeStyle:'short'}).format(new Date(ts));
+      return new Intl.DateTimeFormat('el-GR',{dateStyle:'medium',timeStyle:'short',hourCycle:'h23'}).format(new Date(ts));
     }
 
 
