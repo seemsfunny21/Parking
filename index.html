@@ -37,16 +37,6 @@
     body{padding:20px 16px 28px}
     .app{max-width:430px;margin:0 auto}
     .hero{text-align:center;padding-top:2px;margin-bottom:10px}
-    .car-glow{
-      width:120px;height:74px;margin:6px auto 10px;position:relative;
-      display:grid;place-items:center;
-    }
-    .car-glow::before{
-      content:"";position:absolute;inset:auto 10px 8px;height:18px;border-radius:999px;
-      background:radial-gradient(circle at center, rgba(50,160,255,.85), rgba(50,160,255,.18) 55%, transparent 72%);
-      filter:blur(2px);
-    }
-    .car-emoji{font-size:3.4rem;position:relative;z-index:1;filter:drop-shadow(0 0 10px rgba(58,148,255,.35));}
 
     .panel{
       background:linear-gradient(180deg, rgba(18,37,64,.95), rgba(12,29,52,.88));
@@ -97,7 +87,6 @@
     .big-progress-top{font-size:1.35rem;line-height:1;margin-bottom:6px}
     .big-progress-seconds{font-size:3.3rem;font-weight:820;line-height:1.02}
     .progress-label{color:var(--sub);font-size:1.02rem;text-align:center;min-height:1.4em}
-    .progress-idle{display:none}
 
     .actions{display:grid;gap:14px;margin-top:12px}
     button{
@@ -397,7 +386,7 @@ body { text-align: center; }
   <script>
   (()=>{
     'use strict';
-    const APP_BUILD='parking-v27';
+    const APP_BUILD='parking-v28';
     const KEY='parking.saved.v1';
     const HISTORY_KEY='parking.history.v1', HISTORY_LIMIT=5;
     const $=id=>document.getElementById(id);
